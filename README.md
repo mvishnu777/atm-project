@@ -1,16 +1,16 @@
 # ATM Banking System (Java)
 
-A beginner-friendly, console-based ATM simulation built using Java. It demonstrates basic object-oriented program organization, input validation, conditional statements, loops, arrays, and methods.
+A simple, console-based ATM simulation written in Java. This project is designed for learning core Java concepts such as methods, loops, arrays, conditions, switch statements, and input validation.
 
 ## Features
 
-- PIN-based login with a maximum of three incorrect attempts
-- Check the current account balance
+- PIN login with a maximum of three attempts
+- Check account balance
 - Deposit money
-- Withdraw money with an insufficient-balance check
-- View the last 10 recorded transactions
-- Validate menu choices and monetary amounts
-- Display a clear message when the session ends
+- Withdraw money after checking the available balance
+- View transaction history
+- Store up to ten successful transactions
+- Validate menu choices and monetary input
 
 ## Project structure
 
@@ -24,78 +24,72 @@ atm-project/
 
 ## Requirements
 
-- Java Development Kit (JDK) 8 or later
-- Terminal, Command Prompt, or an IDE such as IntelliJ IDEA, Eclipse, or VS Code
+- JDK 8 or later
+- A terminal or command prompt (or an IDE such as VS Code, IntelliJ IDEA, or Eclipse)
 
-## Run the program
+## Compile and run
 
-From the repository root, compile the source file:
+Run these commands from the repository's root folder:
 
 ```bash
 javac -d out src/javaapplication43/ATMBankingSystem.java
-```
-
-Run it with:
-
-```bash
 java -cp out javaapplication43.ATMBankingSystem
 ```
 
-## Demo login
+## Demo details
 
-- Demo PIN: `1234`
-- Initial balance: `Rs. 10,000.00`
+- PIN: `1234`
+- Starting balance: `Rs. 10,000.00`
 - Maximum login attempts: `3`
-- Transaction history capacity: `10`
+- Maximum transaction records: `10`
 
-This PIN and balance are sample values for a learning project only.
+These are sample values for a classroom/demo project only.
 
-## Program components
+## How the program works
 
-| Component | Responsibility |
+1. `main()` displays the welcome message and calls `login()`.
+2. `login()` compares the entered PIN with the demo PIN. The user gets up to three attempts.
+3. After a successful login, `showMenu()` displays the available ATM operations.
+4. The selected menu option calls the relevant method.
+5. Deposits increase the balance and are stored as positive numbers in the transaction array.
+6. Withdrawals reduce the balance and are stored as negative numbers.
+7. `showTransactionHistory()` uses the sign of each stored number to identify the transaction type.
+8. Choosing Exit ends the program.
+
+## Main methods
+
+| Method | Purpose |
 |---|---|
-| `main()` | Displays the welcome message, starts login, and opens the menu after successful login |
-| `login()` | Reads and checks the demo PIN and limits incorrect attempts |
-| `showMenu()` | Displays the options and routes the selected action |
-| `checkBalance()` | Prints the current balance |
-| `depositMoney()` | Validates and adds a deposit |
+| `main()` | Starts the application and controls the login-to-menu flow |
+| `login()` | Checks the PIN and limits login attempts |
+| `showMenu()` | Displays the menu and handles the selected option |
+| `checkBalance()` | Displays the current balance |
+| `depositMoney()` | Validates a deposit, updates the balance, and records it |
 | `withdrawMoney()` | Validates a withdrawal and checks available funds |
-| `showTransactionHistory()` | Displays recorded deposits and withdrawals |
-| `hasTransactionSpace()` | Prevents adding more than ten transaction records |
-| `isValidAmount()` | Rejects zero, negative, infinite, and NaN amounts |
-
-## Application flow
-
-1. The application displays a welcome message.
-2. The user enters the demo PIN.
-3. The program compares the entered PIN with the locally defined `ATM_PIN`.
-4. If the PIN is correct, the ATM menu appears; otherwise, the user gets up to three attempts.
-5. The user selects an operation.
-6. The program validates input, updates the in-memory balance, and records successful deposits or withdrawals.
-7. Selecting Exit ends the session.
+| `showTransactionHistory()` | Displays the recorded deposits and withdrawals |
+| `hasTransactionSpace()` | Checks whether another transaction can be recorded |
+| `isValidAmount()` | Rejects invalid monetary amounts |
 
 ## Authentication and credential handling
 
-This project uses a simple local PIN check:
+This is a standalone Java console program. It does not communicate with a server or an external authentication provider.
 
-- The demo PIN is stored in the Java source as the `ATM_PIN` constant.
-- The entered PIN is read using `Scanner`.
-- The program compares the entered value directly with `ATM_PIN`.
-- No network request or external authentication service is involved.
+- The demo PIN is stored directly in the source code as the `ATM_PIN` constant.
+- The program reads the entered PIN using `Scanner` and compares it locally with `String.equals()`.
+- There are no API requests, HTTP authentication headers, access tokens, refresh tokens, JWTs, cookies, or server-side sessions.
+- The login state is represented by the boolean result returned from `login()`. If it returns `true`, the menu is shown.
 
-**There are no API credentials, access tokens, refresh tokens, JWTs, cookies, or server-side sessions in this application.** It is a standalone console program, not a client-server banking application.
+## Important limitations
 
-## Important security limitations
+This project is an educational simulation, not real banking software.
 
-This is an educational simulation, not production banking software:
-
-- The PIN is hardcoded and is not securely hashed or stored.
-- The balance and transaction history exist only in memory and reset when the program exits.
-- There is no real bank account, database, encryption, network communication, or server-side authorization.
-- A real banking system needs secure server-side authentication, protected credential storage, encrypted communication, authorization checks, audit logging, and persistent transaction handling.
+- The PIN is hardcoded and is not hashed or securely stored.
+- The balance and transaction history are held in memory and reset when the program closes.
+- There is no database, real bank account, encryption, network connection, or server-side authorization.
+- A production banking application needs secure server-side authentication, protected credential storage, encrypted communication, authorization, audit logs, and persistent transaction processing.
 
 Do not use this demo PIN or this program to protect real money or personal financial information.
 
-## Concepts demonstrated
+## Java concepts practised
 
-Java methods, static fields, constants, arrays, loops, switch statements, conditional logic, Scanner input, formatted output, and basic validation.
+Classes, static fields, constants, methods, arrays, loops, if/else, switch, Scanner, return values, and basic input validation.
