@@ -4,55 +4,59 @@ import java.util.Scanner;
 
 public class ATMBankingSystem {
 
-    private static final int ATM_PIN = 1234;
+    // Basic ATM settings
+    private static final String ATM_PIN = "1234";
     private static final int MAX_LOGIN_ATTEMPTS = 3;
     private static final int MAX_TRANSACTIONS = 10;
 
+    // Account details for this demo
     private static double balance = 10000.00;
-    private static final String[] transactionHistory = new String[MAX_TRANSACTIONS];
+    private static final double[] transactions = new double[MAX_TRANSACTIONS];
     private static int transactionCount = 0;
 
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.println("================================");
-        System.out.println("       WELCOME TO MY ATM");
-        System.out.println("================================");
+        System.out.println("====================================");
+        System.out.println("       ATM BANKING SYSTEM");
+        System.out.println("====================================");
 
         if (login()) {
+            System.out.println("\nWelcome to your account!");
             showMenu();
         } else {
-            System.out.println("Too many incorrect attempts. Your session has ended.");
+            System.out.println("\nYour ATM account is temporarily locked.");
         }
 
         scanner.close();
+        System.out.println("Thank you for using our ATM Banking System!");
     }
 
+    // Checks the PIN and allows up to three attempts.
     private static boolean login() {
-        for (int attempt = 1; attempt <= MAX_LOGIN_ATTEMPTS; attempt++) {
-            System.out.print("Enter your 4-digit PIN: ");
+        int attemptsLeft = MAX_LOGIN_ATTEMPTS;
 
-            if (!scanner.hasNextInt()) {
-                System.out.println("Please enter numbers only.");
-                scanner.next();
-                attempt--;
-                continue;
-            }
+        while (attemptsLeft > 0) {
+            System.out.print("Enter your PIN: ");
+            String enteredPin = scanner.next();
 
-            int enteredPin = scanner.nextInt();
-
-            if (enteredPin == ATM_PIN) {
-                System.out.println("\nLogin successful. Welcome!");
+            if (enteredPin.equals(ATM_PIN)) {
+                System.out.println("Login successful!");
                 return true;
             }
 
-            System.out.println("Incorrect PIN. Attempts remaining: "
-                    + (MAX_LOGIN_ATTEMPTS - attempt));
+            attemptsLeft--;
+            System.out.println("Incorrect PIN!");
+
+            if (attemptsLeft > 0) {
+                System.out.println("Attempts remaining: " + attemptsLeft);
+            }
         }
 
         return false;
     }
 
+    // Keeps showing the menu until the user chooses Exit.
     private static void showMenu() {
         int choice = 0;
 
@@ -63,7 +67,7 @@ public class ATMBankingSystem {
             System.out.println("3. Withdraw Money");
             System.out.println("4. Transaction History");
             System.out.println("5. Exit");
-            System.out.print("Choose an option: ");
+            System.out.print("Enter your choice: ");
 
             if (!scanner.hasNextInt()) {
                 System.out.println("Invalid choice. Please enter a number from 1 to 5.");
@@ -87,93 +91,118 @@ public class ATMBankingSystem {
                     showTransactionHistory();
                     break;
                 case 5:
-                    System.out.println("Thank you for using our ATM. Goodbye!");
+                    System.out.println("You have safely exited your account.");
                     break;
                 default:
-                    System.out.println("Please select a valid option.");
+                    System.out.println("Please choose a valid menu option.");
             }
         }
     }
 
+    // Displays the current account balance.
     private static void checkBalance() {
-        System.out.printf("Your current balance is: Rs. %.2f%n", balance);
+        System.out.printf("Current balance: Rs. %.2f%n", balance);
     }
 
+    // Adds money to the balance and records the deposit.
     private static void depositMoney() {
         if (!hasTransactionSpace()) {
             return;
         }
 
-        System.out.print("Enter amount to deposit: Rs. ");
+        System.out.print("Enter deposit amount: Rs. ");
+
         if (!scanner.hasNextDouble()) {
-            System.out.println("Please enter a valid amount.");
+            System.out.println("Invalid deposit amount. Please enter a number.");
             scanner.next();
             return;
         }
 
         double amount = scanner.nextDouble();
+
         if (!isValidAmount(amount)) {
-            System.out.println("Amount must be a positive, valid number.");
+            System.out.println("Please enter an amount greater than zero.");
             return;
         }
 
         balance += amount;
-        transactionHistory[transactionCount++] = String.format("Deposited: +Rs. %.2f", amount);
-        System.out.printf("Rs. %.2f deposited successfully.%n", amount);
+        transactions[transactionCount] = amount;
+        transactionCount++;
+
+        System.out.println("Deposit successful!");
+        System.out.printf("Deposited amount: Rs. %.2f%n", amount);
         checkBalance();
     }
 
+    // Checks the available balance before completing a withdrawal.
     private static void withdrawMoney() {
         if (!hasTransactionSpace()) {
             return;
         }
 
-        System.out.print("Enter amount to withdraw: Rs. ");
+        System.out.print("Enter withdrawal amount: Rs. ");
+
         if (!scanner.hasNextDouble()) {
-            System.out.println("Please enter a valid amount.");
+            System.out.println("Invalid withdrawal amount. Please enter a number.");
             scanner.next();
             return;
         }
 
         double amount = scanner.nextDouble();
+
         if (!isValidAmount(amount)) {
-            System.out.println("Amount must be a positive, valid number.");
+            System.out.println("Please enter an amount greater than zero.");
             return;
         }
 
         if (amount > balance) {
-            System.out.println("Insufficient balance. Withdrawal cancelled.");
+            System.out.println("Insufficient balance!");
+            checkBalance();
             return;
         }
 
         balance -= amount;
-        transactionHistory[transactionCount++] = String.format("Withdrawn: -Rs. %.2f", amount);
-        System.out.printf("Please collect your Rs. %.2f.%n", amount);
+        transactions[transactionCount] = -amount;
+        transactionCount++;
+
+        System.out.println("Withdrawal successful!");
+        System.out.printf("Withdrawn amount: Rs. %.2f%n", amount);
         checkBalance();
     }
 
+    // Shows deposits as positive values and withdrawals as negative values.
     private static void showTransactionHistory() {
-        System.out.println("\n====== TRANSACTION HISTORY ======");
+        System.out.println("\n========== TRANSACTION HISTORY ==========");
 
         if (transactionCount == 0) {
             System.out.println("No transactions have been made yet.");
-            return;
+        } else {
+            for (int i = 0; i < transactionCount; i++) {
+                double transaction = transactions[i];
+
+                if (transaction > 0) {
+                    System.out.printf("%d. Deposit: Rs. %.2f%n", i + 1, transaction);
+                } else {
+                    System.out.printf("%d. Withdrawal: Rs. %.2f%n", i + 1, -transaction);
+                }
+            }
         }
 
-        for (int i = 0; i < transactionCount; i++) {
-            System.out.println((i + 1) + ". " + transactionHistory[i]);
-        }
+        checkBalance();
     }
 
+    // The array can store only ten successful transactions.
     private static boolean hasTransactionSpace() {
         if (transactionCount >= MAX_TRANSACTIONS) {
-            System.out.println("Transaction history is full. No more transactions can be recorded.");
+            System.out.println("Transaction history is full. No more transactions can be added.");
             return false;
         }
+
         return true;
     }
 
+    // Rejects zero, negative, infinite, and NaN amounts.
     private static boolean isValidAmount(double amount) {
-        return Double.isFinite(amount) && amount > 0;
+        return amount > 0 && Double.isFinite(amount);
     }
 }
