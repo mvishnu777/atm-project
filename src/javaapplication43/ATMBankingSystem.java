@@ -1,20 +1,14 @@
 package javaapplication43;
-
 import java.util.Scanner;
-
 public class ATMBankingSystem {
-
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
-
         String pin = "1234";
         int attempts = 3;
         double balance = 10000;
         double transaction[] = new double[10];
         int count = 0;
 
-        // PIN verification
         while (attempts > 0) {
             System.out.print("Enter your PIN: ");
             String userPin = sc.next();
@@ -42,7 +36,6 @@ public class ATMBankingSystem {
 
         int choice = 0;
 
-        // Display the ATM menu until the user selects Exit
         while (choice != 5) {
 
             System.out.println("\nATM MENU");
@@ -145,19 +138,15 @@ public class ATMBankingSystem {
                             }
                         }
                     }
-
                     System.out.printf("Current Balance: Rs. %.2f%n", balance);
                     break;
-
                 case 5:
                     System.out.println("Thank you for using our ATM Banking System!");
                     break;
-
                 default:
                     System.out.println("Invalid choice! Please select between 1 and 5.");
             }
         }
-
         sc.close();
     }
 }
