@@ -27,7 +27,7 @@ public class ATMBankingSystem {
         }
 
         if (attempts == 0) {
-            System.out.println("Your ATM account is temporarily locked.");
+            System.out.println("Your ATM account is locked.");
             sc.close();
             return;
         }
